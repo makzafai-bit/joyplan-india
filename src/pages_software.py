@@ -8,7 +8,7 @@ FAQS = [("Which devices does JoyPlan run on?", "JoyPlan is available on the App 
         ("Do I need design experience?", "No. Short, searchable help videos cover each tool, and a free demo walks you through your own project."),
         ("Can I export to CAD?", "Yes. JoyPlan exports a CAD drawing set in one click, along with area inventories, professional drawings and estimate reports."),
         ("Does it support multi-storey buildings?", "Yes. Multi-level floor plans keep every floor of a duplex or villa in one aligned project."),
-        ("How are renders and panoramas billed?", f"Rendering and AI credit details {tbc()}.")]
+        ("How are renders and panoramas billed?", "Rendering and AI credits depend on your plan. We walk you through them in your free demo.")]
 
 CALLS = [("Design modes", "Switch between 2D plan, 3D and render in one tap.", "9.5%", "14%"),
          ("Tool rail", "Walls, doors and windows, hard surfaces, furniture, annotations.", "9.5%", "40%"),
@@ -102,7 +102,6 @@ BODY = f'''
       <div class="ph-pano" tabindex="0" role="img" aria-label="A rendered living room on a phone screen. Drag or use the arrow keys to look around."><div class="ph-scr"><div class="ph-in">{img("render", alt="")}</div><span class="ph-hint">&#8596; Drag to look around</span></div></div>
       <div><ul class="ticks"><li>Publish 720&deg; panoramas straight from the JoyPlan app</li><li>Share a link the client opens on their own phone</li><li>Approvals without a site visit or a studio meeting</li></ul></div>
     </div>
-    <div class="addon rv"><span class="tag">AR perspective</span><span class="small" style="flex:1;min-width:200px">Space reserved for AR presentation once JoyPlan confirms it is supported in the India release.</span>{tbc("Support to be confirmed")}</div>
   </div>
 </section>
 
