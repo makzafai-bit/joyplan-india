@@ -7,7 +7,7 @@
    GA4_ID    Google Analytics 4 measurement ID ("G-XXXXXXX"). Empty means no GA4.
    --------------------------------------------------------------- */
 var JP = {
-  WHATSAPP: "",
+  WHATSAPP: "919746597444",
   WHATSAPP_TEXT: "Hi Joyplan India, I'd like to know more.",
   PIXEL_ID: "",
   GA4_ID: ""
