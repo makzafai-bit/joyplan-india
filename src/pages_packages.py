@@ -1,5 +1,5 @@
 from components import btn, tbc
-from shared import head, seg, pricing_cards, cmp_table, band, faq, faq_ld, inr, gst, PRICES, INCL, DEVICE, DEVICE_INCL, TAGS
+from shared import TERMS, head, seg, pricing_cards, cmp_table, band, faq, faq_ld, inr, gst, PRICES, INCL, DEVICE, DEVICE_INCL, TAGS
 
 CR = [("Home", "/"), ("Packages", "/packages/")]
 WA = "Hi JoyPlan India, I have a question about JoyPlan packages and pricing."
@@ -7,11 +7,11 @@ WA = "Hi JoyPlan India, I have a question about JoyPlan packages and pricing."
 FAQS = [("Can I try JoyPlan before paying?", "Yes. The app is free to install, and JoyPlan offers a free business demo with a specialist."),
         ("Are prices inclusive of GST?", f"No. Prices are shown excluding 18% GST, with the GST-inclusive price under each one. For example, the 12-month app is {inr(PRICES['app'][12])} + {inr(INCL['app'][12] - PRICES['app'][12])} GST = {inr(INCL['app'][12])}."),
         ("Can I start with the app and add the device later?", f"Yes, the device is sold separately at {inr(DEVICE)} + GST ({inr(DEVICE_INCL)} incl. GST)."),
-        ("What happens when my subscription ends?", "You can renew for 1, 3, 6 or 12 months. Ask us about your projects and data before it ends."),
+        ("What happens when my subscription ends?", "You can renew for 1, 6 or 12 months. Ask us about your projects and data before it ends."),
         ("Do you offer studio or team pricing?", "Yes. The Business package is quoted per team. Book a demo or message us to get a quote.")]
 
 grid = '<span class="h">Term</span><span class="h" style="border-left:1px solid var(--line)">App only</span><span class="h" style="border-left:1px solid var(--line)">Device + app</span>'
-for t in (1, 3, 6, 12):
+for t in TERMS:
     lab = f"{t} month" + ("s" if t > 1 else "")
     tag = f'<small>{TAGS[t]}</small>' if t in TAGS else ""
     grid += f'<span class="term"><span>{lab}{tag}</span></span><button type="button" data-kind="app" data-term="{t}" aria-pressed="false" aria-label="App only, {lab}, {inr(PRICES["app"][t]).replace("&#8377;", "Rs ")}">{inr(PRICES["app"][t])}</button><button type="button" data-kind="dev" data-term="{t}" aria-pressed="{"true" if t == 12 else "false"}" aria-label="Device and app, {lab}, {inr(PRICES["dev"][t]).replace("&#8377;", "Rs ")}">{inr(PRICES["dev"][t])}</button>'
@@ -55,7 +55,7 @@ BODY = f'''
   <div class="wrap">
     {head("After you buy", "Renewal, training and support.", hid="ab-h")}
     <div class="g3" data-stagger>
-      <article class="panel case rv"><span class="label">Renewal</span><b>Keep your projects going</b><p>Renew for 1, 3, 6 or 12 months.</p></article>
+      <article class="panel case rv"><span class="label">Renewal</span><b>Keep your projects going</b><p>Renew for 1, 6 or 12 months.</p></article>
       <article class="panel case rv"><span class="label">Training</span><b>Learn fast</b><p>Short, searchable help videos, plus guided onboarding for packages.</p></article>
       <article class="panel case rv"><span class="label">Support</span><b>People nearby</b><p>Teams in Bengaluru and Kozhikode; email service@joyplan.com.</p></article>
     </div>
@@ -67,5 +67,5 @@ BODY = f'''
 
 PAGES = [{"path": "/packages/", "active": "/packages/", "crumbs": CR, "wa": WA,
           "title": "JoyPlan Packages &amp; Pricing in India | Device + Software Plans",
-          "desc": "Compare JoyPlan app-only and device + software packages for 1, 3, 6 and 12 months. Transparent INR pricing, training and support.",
+          "desc": "Compare JoyPlan app-only and device + software packages for 1, 6 and 12 months. Transparent INR pricing, training and support.",
           "ld": [faq_ld(FAQS)], "body": BODY}]

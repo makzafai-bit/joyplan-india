@@ -1,5 +1,5 @@
 from components import ARR, btn, tbc, device, img, dev_img, frame, fit
-from shared import head, band, faq, inr, PRICES, INCL, DEVICE, DEVICE_INCL
+from shared import TERMS, head, band, faq, inr, PRICES, INCL, DEVICE, DEVICE_INCL
 
 WA = "Hi JoyPlan India, I'd like to know more about the JoyPlan measuring device."
 CR = [("Home", "/"), ("Packages", "/packages/"), ("JoyPlan Device", "/products/joyplan-device/")]
@@ -15,7 +15,7 @@ spec_rows = "".join(f'<tr><td>{k}</td><td>{v}</td></tr>' for k, v in SPECS if v)
 
 WAYS = [("Device only", "JoyPlan measuring device", DEVICE, DEVICE_INCL, False)] + [
     (f"Device + {t} month" + ("s" if t > 1 else ""), f"Device + {t}-month app subscription" + (" &middot; Professional" if t == 12 else ""), PRICES["dev"][t], INCL["dev"][t], t == 12)
-    for t in (1, 3, 6, 12)]
+    for t in TERMS]
 ways_rows = "".join(f'<tr{" class=hi" if hi else ""}><td>{o}</td><td>{inc}</td><td class="p">{inr(p)}<small class="gst">{inr(pi)} incl. GST</small></td><td>{btn("Get started" if hi else "Enquire", "/book-a-demo/?package=" + ("professional" if hi else "device"), "primary" if hi else "ghost", hi, sm=True)}</td></tr>' for o, inc, p, pi, hi in WAYS)
 
 USES = [("measure", "On site", "Empty-room survey", "Aim, press READ, and the reading lands on the wall you selected."),
