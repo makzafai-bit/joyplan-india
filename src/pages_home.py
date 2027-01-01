@@ -221,6 +221,25 @@ TRUST = f'''
   </div>
 </section>'''
 
+EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
+# Official distributors. Logos are the partners' own files in assets/site/img/partners/ (never recolour or crop them).
+DISTRIBUTORS_LIST = [
+    ("Zelto Tech", "Official Distribution and Marketing Partner", "zelto-tech-logo.webp", 720, 258, "https://zelto.tech/", "zelto.tech", "wide"),
+    ("AI Institute", "Official Distributor", "ai-institute-logo.webp", 440, 470, "https://www.aiinstitute.co.in/", "aiinstitute.co.in", "tall"),
+]
+dist_cards = "".join(f'''<a class="dist rv" style="--d:{i}" href="{url}" target="_blank" rel="noopener" aria-label="{name}, {role}. Visit {site} (opens in a new tab)">
+  <div class="dist-logo {shape}"><img src="/assets/site/img/partners/{logo}" width="{w}" height="{h}" alt="{name} logo" loading="lazy" decoding="async"></div>
+  <div class="dist-b"><span class="dist-badge">{role}</span><h3 class="h-m">{name}</h3><span class="tlink">Visit {site}{EXT}</span></div>
+</a>''' for i, (name, role, logo, w, h, url, site, shape) in enumerate(DISTRIBUTORS_LIST))
+
+DISTRIBUTORS = f'''
+<section class="sec bone" id="distributors" aria-labelledby="dist-h">
+  <div class="wrap">
+    {head("Official distributors", "Buy JoyPlan Through Our Official Partners.", "JoyPlan in India is distributed through authorised partners. Reach them directly for demos, purchase and support.", cls="split", hid="dist-h")}
+    <div class="dist-grid">{dist_cards}</div>
+  </div>
+</section>'''
+
 FORM = f'''
 <section class="conv" id="form" aria-labelledby="cv-h">
   <div class="conv-l">
@@ -262,5 +281,5 @@ PAGES = [{
     "title": "Laser Measuring Device &amp; Interior Design Software | JoyPlan India",
     "desc": "Measure rooms with the JoyPlan device, draw 2D plans, design in 3D and present renders and 720&deg; panoramas: one connected workflow for Indian design professionals.",
     "ld": [{"@context": "https://schema.org", "@type": "WebSite", "name": "JoyPlan India", "url": "https://joyplanindia.com/"}],
-    "body": HERO + TRANSFORM + ECO + WORKFLOW + EXPLORER + SOLUTIONS + PRICING + GALLERY + BENEFITS + TRUST + FORM,
+    "body": HERO + TRANSFORM + ECO + WORKFLOW + EXPLORER + SOLUTIONS + PRICING + GALLERY + BENEFITS + TRUST + DISTRIBUTORS + FORM,
 }]
