@@ -57,7 +57,7 @@ BODY = f'''
     <div class="g3" data-stagger>
       <article class="panel case rv"><span class="label">Renewal</span><b>Keep your projects going</b><p>Renew for 1, 6 or 12 months.</p></article>
       <article class="panel case rv"><span class="label">Training</span><b>Learn fast</b><p>Short, searchable help videos, plus guided onboarding for packages.</p></article>
-      <article class="panel case rv"><span class="label">Support</span><b>People nearby</b><p>Teams in Bengaluru and Kozhikode; email service@joyplan.com.</p></article>
+      <article class="panel case rv"><span class="label">Support</span><b>People nearby</b><p>Teams in Bengaluru and Kozhikode; email info@joyplanindia.com.</p></article>
     </div>
   </div>
 </section>

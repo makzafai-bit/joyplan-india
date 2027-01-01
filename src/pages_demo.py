@@ -47,7 +47,7 @@ def body(h1_id="h1", contact=False):
       <div class="contact-cards" style="width:100%;margin-top:8px">
         <div class="panel"><span class="label">Head office &middot; Karnataka</span><p>{BLR}</p><p><a class="maplink" href="{MAPS}{q(BLR)}" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
         <div class="panel"><span class="label">Kerala branch</span><p>{KZD}</p><p><a class="maplink" href="{MAPS}{q(KZD)}" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
-        <div class="panel"><span class="label">Email</span><p><a href="mailto:service@joyplan.com">service@joyplan.com</a></p></div>
+        <div class="panel"><span class="label">Email</span><p><a href="mailto:info@joyplanindia.com">info@joyplanindia.com</a></p></div>
         {phone}
       </div>
     </div>
@@ -78,8 +78,8 @@ def body(h1_id="h1", contact=False):
 </section>'''
 
 
-ORGS = [{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "JoyPlan India, Bengaluru head office", "email": "service@joyplan.com", "address": {"@type": "PostalAddress", "streetAddress": "BL Commerce, 7th Cross Road, Dollar Layout, Stage 2", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN"}},
-        {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "JoyPlan India, Kerala branch", "email": "service@joyplan.com", "address": {"@type": "PostalAddress", "streetAddress": "Third Floor, CK Tower, Near Bismi Hypermarket, Kannur Rd, West Nadakkave, Vandipetta, Vellayil", "addressLocality": "Kozhikode", "addressRegion": "Kerala", "postalCode": "673011", "addressCountry": "IN"}}]
+ORGS = [{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "JoyPlan India, Bengaluru head office", "email": "info@joyplanindia.com", "address": {"@type": "PostalAddress", "streetAddress": "BL Commerce, 7th Cross Road, Dollar Layout, Stage 2", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN"}},
+        {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "JoyPlan India, Kerala branch", "email": "info@joyplanindia.com", "address": {"@type": "PostalAddress", "streetAddress": "Third Floor, CK Tower, Near Bismi Hypermarket, Kannur Rd, West Nadakkave, Vandipetta, Vellayil", "addressLocality": "Kozhikode", "addressRegion": "Kerala", "postalCode": "673011", "addressCountry": "IN"}}]
 
 if PHONE:
     for o in ORGS:
