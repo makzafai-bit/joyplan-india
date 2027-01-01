@@ -2,7 +2,7 @@
    SETTINGS: WhatsApp business number (digits with country code, e.g. "919876543210").
    Empty keeps number-less wa.me links that open WhatsApp with the message pre-filled. */
 var JPS = {
-  WHATSAPP: "",
+  WHATSAPP: "919746597444",
   /* Tracking. Meta Pixel ID (digits) and GA4 measurement ID ("G-XXXXXXX"). Empty = nothing loads.
      Use the same IDs as PIXEL_ID / GA4_ID in lp/lp.js. */
   PIXEL_ID: "",

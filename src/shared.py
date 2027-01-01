@@ -13,7 +13,7 @@ TAGS = {6: "Most popular", 12: "Best value"}
 
 # Sales phone number shown on the site (tap-to-call). Leave empty to hide every phone link.
 # Format for display, e.g. "+91 99460 23232". The WhatsApp number lives in assets/site/site.js (JPS.WHATSAPP).
-PHONE = ""
+PHONE = "+91 97465 97444"
 
 
 def tel(n):
