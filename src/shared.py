@@ -5,8 +5,9 @@ from components import ARR, WA_ICON, btn, tbc
 # INCL holds the poster's GST-inclusive final prices. The poster sells the device and
 # the app separately, so "Device + app" = device price + app price (no bundle discount).
 DEVICE, DEVICE_INCL = 8474, 9999
-APP = {1: 1200, 3: 3300, 6: 6000, 12: 10000}
-APP_INCL = {1: 1416, 3: 3894, 6: 7080, 12: 11800}
+APP = {1: 1200, 6: 6000, 12: 10000}  # 3-month plan removed Jan 2027
+APP_INCL = {1: 1416, 6: 7080, 12: 11800}
+TERMS = tuple(APP)
 PRICES = {"dev": {t: DEVICE + p for t, p in APP.items()}, "app": dict(APP)}
 INCL = {"dev": {t: DEVICE_INCL + p for t, p in APP_INCL.items()}, "app": dict(APP_INCL)}
 TAGS = {6: "Most popular", 12: "Best value"}
@@ -49,7 +50,7 @@ def head(kicker, title, lead=None, cls="", level=2, hid=None):
 
 
 def seg(default=12):
-    b = "".join(f'<button type="button" data-term="{t}" aria-pressed="{"true" if t == default else "false"}">{t} mo</button>' for t in (1, 3, 6, 12))
+    b = "".join(f'<button type="button" data-term="{t}" aria-pressed="{"true" if t == default else "false"}">{t} mo</button>' for t in TERMS)
     return f'<div class="seg" role="group" aria-label="Subscription length">{b}</div>'
 
 
@@ -88,7 +89,7 @@ def pricing_cards():
 
 CMP = [
     ("JoyPlan measuring device", f"&mdash; ({inr(DEVICE)} + GST separately)", "Included", "Per team"),
-    ("Subscription length", "1 / 3 / 6 / 12 mo", "1 / 3 / 6 / 12 mo", "Custom"),
+    ("Subscription length", "1 / 6 / 12 mo", "1 / 6 / 12 mo", "Custom"),
     ("2D floor plans &amp; multi-level", "&#10003;*", "&#10003;*", "&#10003;*"),
     ("3D view &amp; walkthrough", "&#10003;*", "&#10003;*", "&#10003;*"),
     ("Hard surfaces, furniture, materials", "&#10003;*", "&#10003;*", "&#10003;*"),

@@ -9,8 +9,8 @@ var JPS = {
   GA4_ID: "",
   /* Customer price list, excluding 18% GST. dev = device (8,474) + app. INCL = GST-inclusive final prices.
      Keep in sync with src/shared.py. */
-  PRICES: { deviceOnly: 8474, app: { 1: 1200, 3: 3300, 6: 6000, 12: 10000 }, dev: { 1: 9674, 3: 11774, 6: 14474, 12: 18474 } },
-  INCL: { deviceOnly: 9999, app: { 1: 1416, 3: 3894, 6: 7080, 12: 11800 }, dev: { 1: 11415, 3: 13893, 6: 17079, 12: 21799 } }
+  PRICES: { deviceOnly: 8474, app: { 1: 1200, 6: 6000, 12: 10000 }, dev: { 1: 9674, 6: 14474, 12: 18474 } },
+  INCL: { deviceOnly: 9999, app: { 1: 1416, 6: 7080, 12: 11800 }, dev: { 1: 11415, 6: 17079, 12: 21799 } }
 };
 
 (function () {
