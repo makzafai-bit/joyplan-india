@@ -47,7 +47,7 @@ def row(i, f):
     play = '<span class="play" aria-hidden="true"></span>' if k == "learn" else ""
     return (f'<article class="frow" id="{slug}" data-cat="{cat}"><div class="rv"><div style="display:flex;gap:10px;align-items:center"><span class="mono small" style="color:var(--orange)">{i+1:02d}</span><span class="tag">{cat}</span></div>'
             f'<h2>{t}</h2><p class="muted">{d}</p><div class="boxes"><div class="usebox"><p class="label">Use case</p><p>{u}</p></div><div class="usebox"><p class="label">Professional benefit</p><p>{b}</p></div></div></div>'
-            f'<div class="fvis rv"><div class="bar"><span>{fn}</span><span>JoyPlan</span></div><div class="scr">{v}{play}</div></div></article>')
+            f'<div class="fvis rv"><div class="bar"><span>{t}</span><span>JoyPlan</span></div><div class="scr">{v}{play}</div></div></article>')
 
 
 rows = "".join(row(i, f) for i, f in enumerate(F))

@@ -8,11 +8,12 @@ The /demo, /masterclass, /partner landing pages are separate and are not touched
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from components import logo, ARR, WA_ICON  # noqa: E402
+from shared import PHONE, tel  # noqa: E402
 import pages_home, pages_device, pages_software, pages_features, pages_packages, pages_solutions, pages_demo  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://joyplanindia.com"
-VER = "10"
+VER = "11"
 NAV = [("Device", "/products/joyplan-device/"), ("Software", "/software/joyplan-software/"), ("Features", "/features/"),
        ("Solutions", "/solutions/"), ("Packages", "/packages/"), ("Contact", "/contact/")]
 
@@ -87,7 +88,7 @@ def page(p):
 <link rel="stylesheet" href="/assets/site/site.css?v={VER}">
 {ld}
 </head>
-<body>
+<body{" data-thanks-page" if p.get("thanks") else ""}>
 <a class="skip" href="#main">Skip to content</a>
 <div class="pwipe" aria-hidden="true"></div>
 <header class="nav">
@@ -109,8 +110,7 @@ def page(p):
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div>{logo("f")}<p class="blurb">Laser measurement and 2D/3D design software for interior designers, architects and builders across India.</p><a class="mono small" href="mailto:service@joyplan.com">service@joyplan.com</a>
-        <div class="apps"><span class="tag">App Store</span><span class="tag">Google Play</span></div></div>
+      <div>{logo("f")}<p class="blurb">Laser measurement and 2D/3D design software for interior designers, architects and builders across India.</p><a class="mono small" href="mailto:service@joyplan.com">service@joyplan.com</a>{f'<br><a class="mono small" href="{tel(PHONE)}">{PHONE}</a>' if PHONE else ''}</div>
       <div><h4>Product</h4><ul><li><a href="/products/joyplan-device/">JoyPlan Device</a></li><li><a href="/software/joyplan-software/">JoyPlan Software</a></li><li><a href="/features/">Features</a></li><li><a href="/packages/">Packages</a></li><li><a href="/book-a-demo/">Book a demo</a></li></ul></div>
       <div><h4>Solutions</h4><ul><li><a href="/solutions/#interior-designers">Interior designers</a></li><li><a href="/solutions/#architects">Architects</a></li><li><a href="/solutions/#civil-engineers">Civil engineers</a></li><li><a href="/solutions/#modular-kitchen">Modular kitchens</a></li><li><a href="/solutions/#furniture-designers">Furniture designers</a></li></ul></div>
       <div><h4>Offices</h4><address><span><b class="label">Head office</b><br>BL Commerce, 7th Cross Road, Dollar Layout, Stage 2, Bengaluru, Karnataka</span><span><b class="label">Kerala branch</b><br>Third Floor, CK Tower, Kannur Rd, West Nadakkave, Kozhikode, Kerala 673011</span></address></div>

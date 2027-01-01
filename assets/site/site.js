@@ -3,6 +3,10 @@
    Empty keeps number-less wa.me links that open WhatsApp with the message pre-filled. */
 var JPS = {
   WHATSAPP: "",
+  /* Tracking. Meta Pixel ID (digits) and GA4 measurement ID ("G-XXXXXXX"). Empty = nothing loads.
+     Use the same IDs as PIXEL_ID / GA4_ID in lp/lp.js. */
+  PIXEL_ID: "",
+  GA4_ID: "",
   /* Customer price list, excluding 18% GST. dev = device (8,474) + app. INCL = GST-inclusive final prices.
      Keep in sync with src/shared.py. */
   PRICES: { deviceOnly: 8474, app: { 1: 1200, 3: 3300, 6: 6000, 12: 10000 }, dev: { 1: 9674, 3: 11774, 6: 14474, 12: 18474 } },
@@ -18,6 +22,29 @@ var JPS = {
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
   var inr = function (n) { return "₹" + Number(n).toLocaleString("en-IN"); };
   var gstLine = function (n) { return "+ 18% GST · " + inr(n) + " incl. GST"; };
+
+  /* ---------- tracking (Meta Pixel + GA4) ---------- */
+  function loadScript(src) { var s = d.createElement("script"); s.async = true; s.src = src; d.head.appendChild(s); }
+  if (JPS.PIXEL_ID) {
+    !function (f, n) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; }(window);
+    loadScript("https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", JPS.PIXEL_ID); fbq("track", "PageView");
+  }
+  if (JPS.GA4_ID) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", JPS.GA4_ID);
+    loadScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(JPS.GA4_ID));
+  }
+  /* thank-you page: count the lead once, only after a real submit */
+  if (body.hasAttribute("data-thanks-page")) {
+    var lead = null;
+    try { lead = sessionStorage.getItem("jps_lead"); sessionStorage.setItem("jps_lead", ""); } catch (e) {}
+    if (lead) {
+      if (window.fbq) fbq("track", "Lead", { content_name: lead });
+      if (window.gtag) gtag("event", "generate_lead", { lead_type: lead });
+    }
+  }
 
   /* ---------- WhatsApp links ---------- */
   function waHref(text) {
@@ -395,6 +422,11 @@ var JPS = {
   var KERALA = /kerala|kozhikode|calicut|kochi|cochin|ernakulam|trivandrum|thiruvananthapuram|thrissur|kannur|malappuram|palakkad|kollam|alappuzha|kottayam|kasaragod|wayanad|pathanamthitta|idukki/i;
   var params = new URLSearchParams(location.search);
   $$("form[data-lead]").forEach(function (f) {
+    // tie each error message to its field for screen readers
+    $$(".field", f).forEach(function (fld, i) {
+      var el = $("input,select,textarea", fld), err = $(".err", fld);
+      if (el && err) { err.id = err.id || f.id + "-err-" + i; el.setAttribute("aria-describedby", err.id); }
+    });
     // utm + source tracking
     ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid"].forEach(function (k) {
       if (params.get(k)) { var h = d.createElement("input"); h.type = "hidden"; h.name = k; h.value = params.get(k); f.appendChild(h); }
@@ -417,6 +449,7 @@ var JPS = {
         var fld = el.closest(".field"), bad = !el.value.trim();
         if (el.name === "mobile" && !bad) { var dg = el.value.replace(/\D/g, ""); if (dg.length > 10 && dg.indexOf("91") === 0) dg = dg.slice(2); if (dg.length === 11 && dg[0] === "0") dg = dg.slice(1); bad = !/^[6-9]\d{9}$/.test(dg); }
         if (fld) fld.classList.toggle("bad", bad);
+        el.setAttribute("aria-invalid", bad ? "true" : "false");
         if (bad && ok) { el.focus(); ok = false; }
       });
       return ok;
@@ -434,6 +467,10 @@ var JPS = {
         .then(function (res) {
           btn.disabled = false;
           if (!res.ok) { if (msg) msg.textContent = res.error || "Please check the form and try again."; return; }
+          if (res.redirect) {
+            try { sessionStorage.setItem("jps_lead", f.elements.form.value); } catch (e) {}
+            location.href = res.redirect; return;
+          }
           var th = d.getElementById(f.getAttribute("data-thanks"));
           var first = (f.full_name.value || "").trim().split(/\s+/)[0];
           $$("[data-first]", th).forEach(function (x) { x.textContent = first; });
@@ -444,7 +481,7 @@ var JPS = {
         })
         .catch(function () { btn.disabled = false; if (msg) msg.textContent = "We couldn't send that just now. Please try again, or message us on WhatsApp."; });
     });
-    $$("input,select", f).forEach(function (el) { el.addEventListener("input", function () { var fld = el.closest(".field"); if (fld) fld.classList.remove("bad"); }); });
+    $$("input,select", f).forEach(function (el) { el.addEventListener("input", function () { var fld = el.closest(".field"); if (fld) fld.classList.remove("bad"); el.setAttribute("aria-invalid", "false"); }); });
   });
   $$("[data-reset]").forEach(function (b) {
     b.addEventListener("click", function () {

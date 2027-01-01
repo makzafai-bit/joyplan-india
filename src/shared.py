@@ -11,6 +11,14 @@ PRICES = {"dev": {t: DEVICE + p for t, p in APP.items()}, "app": dict(APP)}
 INCL = {"dev": {t: DEVICE_INCL + p for t, p in APP_INCL.items()}, "app": dict(APP_INCL)}
 TAGS = {6: "Most popular", 12: "Best value"}
 
+# Sales phone number shown on the site (tap-to-call). Leave empty to hide every phone link.
+# Format for display, e.g. "+91 99460 23232". The WhatsApp number lives in assets/site/site.js (JPS.WHATSAPP).
+PHONE = ""
+
+
+def tel(n):
+    return "tel:" + "".join(c for c in n if c.isdigit() or c == "+")
+
 
 def inr(n):
     s = str(n)
@@ -54,8 +62,8 @@ def pricing_cards():
     <p class="price" data-price="app">{inr(PRICES["app"][12])}</p>
     <p class="gst" data-gst="app">{gst(INCL["app"][12])}</p>
     <p class="term" data-term-label="App subscription">App subscription &middot; 12 months</p>
-    <ul><li class="no">Device not included (device-only price {inr(DEVICE)} + GST)</li><li>JoyPlan app: 2D, 3D, renders, drawings</li><li>Rendering / AI credits {t("TBC")}</li><li>Training &amp; support {t("TBC")}</li><li>Renewal {t("Terms TBC")}</li></ul>
-    <a class="btn ghost" href="/book-a-demo/?package=starter" data-pkg-link="app">Get started</a>
+    <ul><li class="no">Device not included (device-only price {inr(DEVICE)} + GST)</li><li>JoyPlan app: 2D, 3D, renders, drawings</li><li>Works on phone, tablet, laptop and desktop</li><li>Short how-to video library</li></ul>
+    <a class="btn ghost" href="/book-a-demo/?package=starter" data-pkg-link="app">Book a demo for this plan</a>
   </article>
   <article class="pcard rec rv">
     <span class="ribbon">RECOMMENDED</span>
@@ -64,36 +72,29 @@ def pricing_cards():
     <p class="price" data-price="dev">{inr(PRICES["dev"][12])}</p>
     <p class="gst" data-gst="dev">{gst(INCL["dev"][12])}</p>
     <p class="term" data-term-label="Device + app subscription">Device + app subscription &middot; 12 months</p>
-    <ul><li><b>JoyPlan measuring device included</b></li><li>Full app: measure-to-plan on site</li><li>Rendering / AI credits {t("TBC")}</li><li>Onboarding training {t("TBC")}</li><li>Renewal {t("Terms TBC")}</li></ul>
-    <a class="btn primary" href="/book-a-demo/?package=professional" data-pkg-link="device">Get started{ARR}</a>
+    <ul><li><b>JoyPlan measuring device included</b></li><li>Full app: measure-to-plan on site</li><li>Every reading sent to the plan over Bluetooth</li><li>Free live demo before you buy</li></ul>
+    <a class="btn primary" href="/book-a-demo/?package=professional" data-pkg-link="device">Book a demo for this plan{ARR}</a>
   </article>
   <article class="pcard rv">
     <span class="tag" style="align-self:flex-start">Business</span>
     <p class="aud">For design studios &amp; teams</p>
-    <p class="price tbd">[Price to be confirmed]</p>
+    <p class="price tbd">Custom quote</p>
     <p class="term">Multi-seat &middot; custom term</p>
-    <ul><li>Devices for the team {t("Qty TBC")}</li><li>Shared projects across devices</li><li>Seats &amp; credits {t("TBC")}</li><li>Team training &amp; priority support {t("TBC")}</li><li>Free business demo (offered today)</li></ul>
+    <ul><li>Devices and seats for the whole team</li><li>Shared projects across devices</li><li>Free business demo (offered today)</li></ul>
     <a class="btn ghost" href="/book-a-demo/?package=business">Talk to sales</a>
   </article>
 </div>'''
 
 
 CMP = [
-    ("JoyPlan measuring device", f"&mdash; ({inr(DEVICE)} + GST separately)", "Included", "[TBC]"),
+    ("JoyPlan measuring device", f"&mdash; ({inr(DEVICE)} + GST separately)", "Included", "Per team"),
     ("Subscription length", "1 / 3 / 6 / 12 mo", "1 / 3 / 6 / 12 mo", "Custom"),
     ("2D floor plans &amp; multi-level", "&#10003;*", "&#10003;*", "&#10003;*"),
     ("3D view &amp; walkthrough", "&#10003;*", "&#10003;*", "&#10003;*"),
     ("Hard surfaces, furniture, materials", "&#10003;*", "&#10003;*", "&#10003;*"),
     ("Laser-linked measurement", "With compatible device", "&#10003;*", "&#10003;*"),
-    ("Rendered images", "[TBC]", "[TBC]", "[TBC]"),
-    ("720&deg; panoramas", "[TBC]", "[TBC]", "[TBC]"),
-    ("AI image generation credits", "[TBC]", "[TBC]", "[TBC]"),
     ("Drawings, area inventory, estimates", "&#10003;*", "&#10003;*", "&#10003;*"),
-    ("CAD export", "[TBC]", "[TBC]", "[TBC]"),
-    ("Seats", "1", "1", "[TBC]"),
-    ("Onboarding training", "Help videos", "[TBC]", "[TBC]"),
-    ("Support", "[TBC]", "[TBC]", "[TBC]"),
-    ("Renewal", "[TBC]", "[TBC]", "[TBC]"),
+    ("Seats", "1", "1", "Multiple"),
 ]
 
 
@@ -102,7 +103,7 @@ def cmp_table():
         return '<span class="tbc">[TBC]</span>' if v == "[TBC]" else v
     rows = "".join(f'<tr><th scope="row">{r}</th><td>{cell(a)}</td><td class="rec">{cell(b)}</td><td>{cell(c)}</td></tr>' for r, a, b, c in CMP)
     return f'''<div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Feature comparison by package</caption><thead><tr><th scope="col">Included</th><th scope="col">Starter</th><th scope="col" class="rec">Professional &#9733;</th><th scope="col">Business</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="tiny" style="margin-top:12px">* Feature exists in the JoyPlan app today; availability per package to be confirmed. [TBC] = commercial detail awaiting JoyPlan sign-off.</p>'''
+<p class="tiny" style="margin-top:12px">* Feature in the JoyPlan app today. Renders, 720&deg; panoramas, AI images and CAD export are covered in your demo.</p>'''
 
 
 def band(title, second_label="WhatsApp an expert", second_href="#", second_wa=True, wa_text="Hi JoyPlan India, I'd like to book a demo."):

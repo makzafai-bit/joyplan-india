@@ -100,15 +100,44 @@ var JP = {
   }
   if (tel) { tel.addEventListener("blur", checkTel); tel.addEventListener("input", function () { tel.setCustomValidity(""); }); }
 
+  // Written error messages under each field (instead of the browser's bubbles)
+  function msgFor(el) {
+    if (el.type === "tel") return "Enter a 10-digit Indian mobile number.";
+    if (el.type === "email") return "Enter a valid email address, for example name@example.com.";
+    if (el.type === "checkbox") return "Please tick this box so we can contact you.";
+    if (el.tagName === "SELECT") return "Please choose an option.";
+    return "Please fill this in.";
+  }
+  function holder(el) { return el.closest(".fld") || el.closest(".consent"); }
+  function clearErr(el) {
+    var h = holder(el); if (!h) return;
+    var m = h.querySelector(".fld-err"); if (m) m.textContent = "";
+    el.removeAttribute("aria-invalid");
+  }
+  function showErr(el) {
+    var h = holder(el); if (!h) return;
+    var m = h.querySelector(".fld-err");
+    if (!m) { m = d.createElement("p"); m.className = "fld-err"; m.id = (el.id || el.name) + "_err"; h.appendChild(m); el.setAttribute("aria-describedby", m.id); }
+    m.textContent = msgFor(el);
+    el.setAttribute("aria-invalid", "true");
+  }
+  [].forEach.call(form.querySelectorAll("input,select,textarea"), function (el) {
+    el.addEventListener(el.type === "checkbox" || el.tagName === "SELECT" ? "change" : "input", function () { if (el.checkValidity()) clearErr(el); });
+  });
   function fieldsValid(scope) {
+    if (!scope) return true;
     checkTel();
-    var els = scope.querySelectorAll("input,select,textarea");
-    for (var i = 0; i < els.length; i++) { if (!els[i].checkValidity()) { scope.classList.add("was-checked"); els[i].reportValidity(); return false; } }
+    var els = scope.querySelectorAll("input,select,textarea"), first = null;
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].type === "hidden" || els[i].name === "website") continue;
+      if (!els[i].checkValidity()) { showErr(els[i]); if (!first) first = els[i]; } else clearErr(els[i]);
+    }
+    if (first) { scope.classList.add("was-checked"); first.focus(); return false; }
     return true;
   }
   function setStep(n) {
     form.classList.toggle("on2", n === 2);
-    if (bars.length) { bars[1].classList.toggle("on", n === 2); }
+    if (bars.length > 1) { bars[1].classList.toggle("on", n === 2); }
   }
   var step1 = form.querySelector(".step1");
   var next = form.querySelector("[data-next]");
@@ -126,7 +155,8 @@ var JP = {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     err.classList.remove("show");
-    if (!fieldsValid(form.querySelector(".step2"))) return;
+    var step2 = form.querySelector(".step2");
+    if (step2 && !fieldsValid(step2)) return;
     if (!fieldsValid(step1)) { setStep(1); return; }
     submitBtn.disabled = true;
     var label = submitBtn.innerHTML; submitBtn.textContent = "Sending…";

@@ -24,7 +24,7 @@ $FORMS = [
         'tag'    => 'Demo',
         'thanks' => '/demo/thank-you/',
         'fields' => ['full_name', 'mobile', 'email', 'city', 'role', 'team_size', 'current_tools', 'demo_time', 'consent'],
-        'required' => ['full_name', 'mobile', 'email', 'city', 'role', 'team_size', 'demo_time', 'consent'],
+        'required' => ['full_name', 'mobile', 'city', 'consent'],
     ],
     'masterclass' => [
         'tag'    => 'Masterclass',
@@ -210,6 +210,33 @@ function send_lead_mail(array $record, array $row, array $cfg, array $labels): b
         implode("\r\n", $headers),
         '-f' . MAIL_FROM
     );
+}
+
+// Rate limit: at most RATE_MAX leads per IP per hour, so a bot can't flood the sales inbox.
+const RATE_MAX = 5;
+function rate_limited(string $dir, string $ip): bool
+{
+    if ($ip === '') return false;
+    $file = $dir . '/rate-limit.json';
+    $fh = @fopen($file, 'c+');
+    if (!$fh) return false;                       // never block a real lead because of a file problem
+    flock($fh, LOCK_EX);
+    $data = json_decode(stream_get_contents($fh) ?: '{}', true) ?: [];
+    $now = time();
+    foreach ($data as $k => $times) {             // forget anything older than an hour
+        $data[$k] = array_values(array_filter((array)$times, fn($t) => $t > $now - 3600));
+        if (!$data[$k]) unset($data[$k]);
+    }
+    $key = hash('sha256', $ip);                   // store a hash, not the IP itself
+    $limited = count($data[$key] ?? []) >= RATE_MAX;
+    if (!$limited) $data[$key][] = $now;
+    ftruncate($fh, 0); rewind($fh);
+    fwrite($fh, json_encode($data));
+    fflush($fh); flock($fh, LOCK_UN); fclose($fh);
+    return $limited;
+}
+if ($dirOk && rate_limited($dir, (string)($_SERVER['REMOTE_ADDR'] ?? ''))) {
+    respond(false, 'Too many requests from your connection. Please try again in an hour, or message us on WhatsApp.', '', 429);
 }
 
 $saved  = $dirOk && save_csv($dir . '/leads-' . $type . '.csv', $record);

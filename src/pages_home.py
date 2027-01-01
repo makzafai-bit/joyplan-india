@@ -23,8 +23,8 @@ HERO = f'''
     <span class="kicker">Laser measurement &times; 2D/3D design software</span>
     <h1 class="h-xl" id="h1">Measure Smarter.<br>Design Faster.<br><span class="hl-box"><span class="hl">Impress Better.</span></span></h1>
     <p class="lead">Transform the way you measure, plan and present spaces with JoyPlan's connected measurement and design ecosystem.</p>
-    <div class="btns">{btn("Experience JoyPlan", "#ecosystem")}{btn("Book a Free Demo", "/book-a-demo/", "ghost", False)}</div>
-    <p class="hero-meta"><span>App Store</span><span>Google Play</span><span>Bengaluru</span><span>Kozhikode</span><span>Free business demo</span></p>
+    <div class="btns">{btn("Book a Free Demo", "/book-a-demo/")}{btn("See how it works", "#ecosystem", "ghost", False)}</div>
+    <p class="hero-meta"><span>Bengaluru</span><span>Kozhikode</span><span>Free business demo</span></p>
   </div>
 </section>
 <div class="strip" aria-hidden="true"><div class="strip-in">{"".join(f"<span>{w}</span>" for w in ["Measure", "Create", "Design", "Present", "2D floor plans", "3D design", "Renders", "720&deg; panorama", "CAD export"] * 4)}</div></div>
@@ -52,7 +52,7 @@ HOTS = [("Laser aperture", "Point at the wall. The reading targets the spot you 
         ("Built-in levels", "Two bubble levels help you hold the device straight for a true reading.", "calc(100% + 10px)", "27%"),
         ("Live readout", "Distance shown on the device and in the app at the same time.", "-24px", "33%"),
         ("Bluetooth to app", "The 50 m model carries a Bluetooth mark and pairs with the JoyPlan app, so readings land on the plan.", "calc(100% + 10px)", "53%"),
-        ("One-press READ key", "The red READ key takes the reading. Accuracy and battery specs to be confirmed.", "-24px", "62%")]
+        ("One-press READ key", "The red READ key takes the reading. It sends each reading to the app over Bluetooth.", "-24px", "62%")]
 hot_html = "".join(f'<button type="button" class="hot" style="left:{x};top:{y}" aria-pressed="{"true" if i == 0 else "false"}" data-t="{t}" data-c="{c}" aria-label="{t}"></button>' for i, (t, c, x, y) in enumerate(HOTS))
 
 ECO = f'''
@@ -68,7 +68,7 @@ ECO = f'''
           <div class="dev-wrap"><div data-tilt style="transition:transform .3s var(--ease-out);position:relative">{device("3.480", cycle="3.480,4.625,2.715,11.200,7.600")}{hot_html}</div></div>
           <div class="hcap glass"><p class="t">Laser aperture</p><p>Point at the wall. The reading targets the spot you see.</p></div>
         </div>
-        <dl class="facts"><div><dt>Measurement</dt><dd>Laser distance, up to 50 m<br>{tbc("Accuracy TBC")}</dd></div><div><dt>Function</dt><dd>Aim, press, read: one-handed on site</dd></div><div><dt>Integration</dt><dd>Bluetooth link sends readings to the app</dd></div><div><dt>On site</dt><dd>Wall-by-wall capture as you walk the space</dd></div></dl>
+        <dl class="facts"><div><dt>Measurement</dt><dd>Laser distance, up to 50 m</dd></div><div><dt>Function</dt><dd>Aim, press, read: one-handed on site</dd></div><div><dt>Integration</dt><dd>Bluetooth link sends readings to the app</dd></div><div><dt>On site</dt><dd>Wall-by-wall capture as you walk the space</dd></div></dl>
         {btn("Explore the device", "/products/joyplan-device/", "ghost")}
       </article>
       <article class="panel prod-card rv">
@@ -107,7 +107,7 @@ WORKFLOW = f'''
 FEATS = [
     ("2D Floor Plans", "Draw walls, place doors and windows and handle complex structures, with laser readings dropping straight onto the right wall.", "As-built plans on the first site visit.", "plan"),
     ("3D Visualisation", "Your 2D plan is presented in immersive 3D automatically. Walk through it, orbit it, check proportions with the client.", "Showing clients the space before work begins.", "walk"),
-    ("Drawings &amp; Elevations", "Generate professional drawings from the model. Elevation output to be confirmed with JoyPlan.", "Joinery, kitchen and wardrobe detailing.", "drawings"),
+    ("Drawings &amp; Elevations", "Generate professional drawings from the model.", "Joinery, kitchen and wardrobe detailing.", "drawings"),
     ("720&deg; Panorama", "Publish rendered 720&deg; panoramas the client can look around in from their own phone.", "Remote presentations and approvals.", "pano"),
     ("CAD Export", "One-click export of a CAD drawing set, plus area inventories and estimate reports.", "Handing over to drafting or contractors.", "cad"),
     ("Furniture &amp; Materials", "Furnish rooms from a large model library and recolour any model with the material editor.", "Trying finishes live in front of the client.", "sofa"),
@@ -162,7 +162,7 @@ PRICING = f'''
     <div class="head" style="margin-bottom:32px"><span class="kicker">Packages &amp; pricing</span><h2 class="h-l" id="pr-h">Find Your Perfect JoyPlan Package.</h2></div>
     <div class="price-head"><div style="display:grid;gap:10px"><span class="label">Subscription length</span>{seg()}</div></div>
     {pricing_cards()}
-    <div class="price-head" style="margin:28px 0 0;align-items:center"><p class="tiny" style="max-width:520px">INR, excluding 18% GST, per JoyPlan India's customer price list. Inclusions to be confirmed.</p><div class="btns"><button class="btn ghost sm" type="button" data-toggle="cmp-inline">Compare packages</button>{btn("Packages page", "/packages/", "ghost", sm=True)}</div></div>
+    <div class="price-head" style="margin:28px 0 0;align-items:center"><p class="tiny" style="max-width:520px">INR, excluding 18% GST, per JoyPlan India's customer price list.</p><div class="btns"><button class="btn ghost sm" type="button" data-toggle="cmp-inline">Compare packages</button>{btn("Packages page", "/packages/", "ghost", sm=True)}</div></div>
     <div id="cmp-inline" class="on-bone bone" hidden style="margin-top:24px;padding:24px;border-radius:4px">{cmp_table()}</div>
   </div>
 </section>'''
@@ -216,12 +216,7 @@ BENEFITS = f'''
 TRUST = f'''
 <section class="sec dark tight" aria-labelledby="tst-h">
   <div class="wrap">
-    <div class="price-head"><div style="display:grid;gap:14px"><span class="kicker">Trusted on site</span><h2 class="h-m" id="tst-h">What professionals say</h2></div>{tbc("Testimonials to be collected with written consent")}</div>
-    <div class="g3" data-stagger>
-      <figure class="panel quote rv" style="margin:0"><span class="q" aria-hidden="true">&ldquo;</span><blockquote style="margin:0"><p>[Testimonial from an interior designer: quote to be supplied]</p></blockquote><figcaption class="who"><span class="av">?</span><span><b>[Name]</b><span class="tiny">Interior designer &middot; [City]</span></span></figcaption></figure>
-      <figure class="panel quote rv" style="margin:0"><span class="q" aria-hidden="true">&ldquo;</span><blockquote style="margin:0"><p>[Testimonial from an architect: quote to be supplied]</p></blockquote><figcaption class="who"><span class="av">?</span><span><b>[Name]</b><span class="tiny">Architect &middot; [Firm, City]</span></span></figcaption></figure>
-      <figure class="panel quote rv" style="margin:0"><span class="q" aria-hidden="true">&ldquo;</span><blockquote style="margin:0"><p>[Testimonial from a modular kitchen business: quote to be supplied]</p></blockquote><figcaption class="who"><span class="av">?</span><span><b>[Name]</b><span class="tiny">Kitchen studio &middot; [City]</span></span></figcaption></figure>
-    </div>
+    <div class="head" style="margin-bottom:24px"><span class="kicker">Close to you</span><h2 class="h-m" id="tst-h">Local teams in Bengaluru and Kozhikode.</h2></div>
     <div class="trust rv"><div><span class="label">Available on</span><b>App Store &middot; Google Play</b></div><div><span class="label">Head office</span><b>Bengaluru, Karnataka</b></div><div><span class="label">Branch</span><b>Kozhikode, Kerala</b></div><div><span class="label">Learning</span><b>Short how-to video library</b></div></div>
   </div>
 </section>'''
@@ -250,7 +245,7 @@ FORM = f'''
         <div class="field full"><label for="e-msg">Message (optional)</label><textarea id="e-msg" name="message"></textarea></div>
         <div class="form-actions full"><button class="btn primary" type="submit">Book my free demo{ARR}</button><a class="btn wa" href="#" data-wa="{WA}">Or enquire on WhatsApp</a></div>
         <p class="form-msg full" role="alert"></p>
-        <p class="tiny full">No spam. We use these details only to arrange your demo. <a href="/privacy/" style="text-decoration:underline">Privacy</a></p>
+        <p class="tiny full">By sending this form you agree that JoyPlan India may contact you by phone, WhatsApp or email about your demo. We use these details only for that. <a href="/privacy/" style="text-decoration:underline">Privacy Policy</a></p>
       </form>
       <div class="thanks" id="enq-thanks" role="status">
         <span class="kicker">Request received</span>

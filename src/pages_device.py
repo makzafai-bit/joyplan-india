@@ -2,17 +2,16 @@ from components import ARR, btn, tbc, device, img, dev_img, frame, fit
 from shared import head, band, faq, inr, PRICES, INCL, DEVICE, DEVICE_INCL
 
 WA = "Hi JoyPlan India, I'd like to know more about the JoyPlan measuring device."
-CR = [("Home", "/"), ("Products", "/products/joyplan-device/"), ("JoyPlan Device", "/products/joyplan-device/")]
+CR = [("Home", "/"), ("Packages", "/packages/"), ("JoyPlan Device", "/products/joyplan-device/")]
 
-FAQS = [("Do I need the app to use the device?", f"The device is designed to work with the JoyPlan app, which turns readings into plans. Stand-alone use details {tbc()}."),
+FAQS = [("Do I need the app to use the device?", f"The device is designed to work with the JoyPlan app, which turns readings into plans."),
         ("Which phones and tablets does it work with?", "JoyPlan is on the App Store and Google Play, and projects share across phone, tablet, laptop and desktop."),
         ("Can I use my existing laser meter instead?", "The JoyPlan app lists compatible hardware and currently does not support Bosch Bluetooth laser measures. Check with us before you buy."),
-        ("What is the warranty?", f"Warranty terms {tbc()}."),
         ("Can I see it working before I buy?", "Yes. JoyPlan offers a free business demo, online or in person.")]
 
 SPECS = [("Measurement type", "Laser distance"), ("Connectivity", "Bluetooth, pairs with the JoyPlan app"), ("Measuring range", "Up to 50 m (printed on the device)"), ("Accuracy", None),
          ("Levels", "Two built-in bubble levels"), ("Units", None), ("Display", "LCD screen with a single READ key"), ("Battery &amp; charging", None), ("Dimensions &amp; weight", None), ("In the box", None)]
-spec_rows = "".join(f'<tr><td>{k}</td><td>{v if v else tbc()}</td></tr>' for k, v in SPECS)
+spec_rows = "".join(f'<tr><td>{k}</td><td>{v}</td></tr>' for k, v in SPECS if v)  # unconfirmed specs (None) stay hidden
 
 WAYS = [("Device only", "JoyPlan measuring device", DEVICE, DEVICE_INCL, False)] + [
     (f"Device + {t} month" + ("s" if t > 1 else ""), f"Device + {t}-month app subscription" + (" &middot; Professional" if t == 12 else ""), PRICES["dev"][t], INCL["dev"][t], t == 12)
@@ -43,7 +42,6 @@ BODY = f'''
       <div style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);perspective:900px"><div data-tilt style="transition:transform .3s var(--ease-out)">{device("3.480", cycle="3.480,4.625,2.715,11.200,7.600", cls="lg", style="--s:1.5")}</div></div>
       <div class="glass float" style="position:absolute;left:2%;top:24%"><p class="label">Connection</p><p style="font-weight:600;font-size:14px;margin-top:4px;display:flex;gap:8px;align-items:center"><i class="livedot"></i>Bluetooth &rarr; JoyPlan app</p></div>
       <div class="glass float d2" style="position:absolute;right:0;top:46%"><p class="label">Range</p><p style="font-weight:600;font-size:15px;margin-top:4px">Up to 50 m</p></div>
-      <div class="glass float d3" style="position:absolute;left:4%;bottom:12%"><p class="label">Accuracy</p><p style="margin-top:6px">{tbc()}</p></div>
       <span class="illus" style="position:absolute;right:0;bottom:0">JoyPlan laser measure &middot; move pointer to tilt</span>
     </div>
   </div>
@@ -59,7 +57,7 @@ BODY = f'''
 <section class="sec bone" aria-labelledby="spec-h">
   <div class="wrap split" style="align-items:start">
     <div>
-      {head("Specifications", "Technical sheet", "Specifications will be published from JoyPlan's official product data. Placeholders are marked until then.", hid="spec-h")}
+      {head("Specifications", "Technical sheet", "Confirmed specifications. Ask us for anything not listed here.", hid="spec-h")}
       <figure class="spec-shot">{img("devangled", sizes="(max-width: 720px) 80vw, 420px")}</figure>
     </div>
     <div class="tbl-wrap rv"><table class="spec"><caption class="sr-only">Device specifications</caption><tbody>{spec_rows}</tbody></table></div>
@@ -122,7 +120,7 @@ BODY = f'''
   <div class="wrap">
     <div class="head split"><div style="display:grid;gap:24px"><span class="kicker">Package compatibility</span><h2 class="h-l" id="ways-h">Ways to get the device</h2></div><div>{btn("Compare all packages", "/packages/", "ghost")}</div></div>
     <div class="tbl-wrap rv"><table class="ways"><caption class="sr-only">Device purchase options in INR</caption><thead><tr><th scope="col">Option</th><th scope="col">Includes</th><th scope="col">Price (INR)</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead><tbody>{ways_rows}</tbody></table></div>
-    <p class="tiny" style="margin-top:12px">Prices exclude 18% GST (GST-inclusive price shown under each). Warranty and delivery terms to be confirmed.</p>
+    <p class="tiny" style="margin-top:12px">Prices exclude 18% GST (GST-inclusive price shown under each).</p>
   </div>
 </section>
 {faq("FAQs", "Before you buy", FAQS, lead="Still unsure? A specialist can walk you through it in a free demo.", cls="carbon")}

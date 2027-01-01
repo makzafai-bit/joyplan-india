@@ -1,0 +1,18 @@
+# JoyPlan India: server rules for Hostinger (Apache / LiteSpeed). Deployed from the repo root to public_html.
+
+# Branded "page not found"
+ErrorDocument 404 /404/index.html
+
+# HTTPS redirect is left to hPanel (Security > SSL > Force HTTPS): a rewrite here can loop behind Hostinger's CDN.
+
+# Hide build sources, notes and git data
+RedirectMatch 404 ^/(src/|README\.md$|CLAUDE\.md$|\.git|\.claude|\.mcp\.json$|\.gitignore$)
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+</IfModule>

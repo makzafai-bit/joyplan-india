@@ -196,3 +196,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box
   input[type=text],input[type=email],input[type=tel],select{height:44px}
   .btn{height:50px;margin-top:14px}
 }
+
+/* audit fixes (Dec 2026) */
+.fld-err{margin:6px 0 0;font-family:var(--sans);font-size:13px;line-height:1.4;color:var(--err)}
+.consent .fld-err{flex-basis:100%}
+.consent{flex-wrap:wrap}
+.btn:not(.ghost){color:#0b0b0b}
+.btn:not(.ghost) svg{stroke:#0b0b0b}
+.consent span{flex:1;min-width:0}
