@@ -18,7 +18,7 @@ NAV = [("Device", "/products/joyplan-device/"), ("Software", "/software/joyplan-
        ("Solutions", "/solutions/"), ("Packages", "/packages/"), ("Contact", "/contact/")]
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Joyplan India", "url": SITE + "/",
-       "logo": SITE + "/assets/joyplan-india-logo.svg", "email": "service@joyplan.com",
+       "logo": SITE + "/assets/joyplan-india-logo.svg", "email": "info@joyplanindia.com",
        "address": [{"@type": "PostalAddress", "streetAddress": "BL Commerce, 7th Cross Road, Dollar Layout, Stage 2", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN"},
                    {"@type": "PostalAddress", "streetAddress": "Third Floor, CK Tower, Near Bismi Hypermarket, Kannur Rd, West Nadakkave, Vandipetta, Vellayil", "addressLocality": "Kozhikode", "addressRegion": "Kerala", "postalCode": "673011", "addressCountry": "IN"}]}
 
@@ -102,7 +102,7 @@ def page(p):
   <div class="menu-top">{logo("m")}<button class="menu-close" type="button" aria-label="Close menu">&times;</button></div>
   <nav aria-label="Mobile">{mlinks}</nav>
   <a class="btn primary full" href="/book-a-demo/">Book a Free Demo{ARR}</a>
-  <p class="tiny meta">service@joyplan.com &middot; Bengaluru &middot; Kozhikode</p>
+  <p class="tiny meta">info@joyplanindia.com &middot; Bengaluru &middot; Kozhikode</p>
 </div>
 <main id="main">
 {body}
@@ -110,7 +110,7 @@ def page(p):
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div>{logo("f")}<p class="blurb">Laser measurement and 2D/3D design software for interior designers, architects and builders across India.</p><a class="mono small" href="mailto:service@joyplan.com">service@joyplan.com</a>{f'<br><a class="mono small" href="{tel(PHONE)}">{PHONE}</a>' if PHONE else ''}</div>
+      <div>{logo("f")}<p class="blurb">Laser measurement and 2D/3D design software for interior designers, architects and builders across India.</p><a class="mono small" href="mailto:info@joyplanindia.com">info@joyplanindia.com</a>{f'<br><a class="mono small" href="{tel(PHONE)}">{PHONE}</a>' if PHONE else ''}</div>
       <div><h4>Product</h4><ul><li><a href="/products/joyplan-device/">JoyPlan Device</a></li><li><a href="/software/joyplan-software/">JoyPlan Software</a></li><li><a href="/features/">Features</a></li><li><a href="/packages/">Packages</a></li><li><a href="/book-a-demo/">Book a demo</a></li></ul></div>
       <div><h4>Solutions</h4><ul><li><a href="/solutions/#interior-designers">Interior designers</a></li><li><a href="/solutions/#architects">Architects</a></li><li><a href="/solutions/#civil-engineers">Civil engineers</a></li><li><a href="/solutions/#modular-kitchen">Modular kitchens</a></li><li><a href="/solutions/#furniture-designers">Furniture designers</a></li></ul></div>
       <div><h4>Offices</h4><address><span><b class="label">Head office</b><br>BL Commerce, 7th Cross Road, Dollar Layout, Stage 2, Bengaluru, Karnataka</span><span><b class="label">Kerala branch</b><br>Third Floor, CK Tower, Kannur Rd, West Nadakkave, Kozhikode, Kerala 673011</span></address></div>
